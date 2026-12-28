@@ -1,0 +1,51 @@
+{
+  "title": "SEC EDGAR XBRL Financials & Form 4 Insider Input",
+  "description": "Pass US stock tickers (e.g. NVDA, AAPL, MSFT) or 10-digit SEC CIKs to extract standardized XBRL financials, recent 10-K/10-Q/8-K filing URLs, and parsed Form 4 open-market insider purchases/sales.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "tickers": {
+      "title": "Tickers or CIKs",
+      "type": "array",
+      "description": "List of US public company tickers or SEC CIKs (e.g. ['NVDA', 'AAPL', 'MSFT']).",
+      "editor": "stringList",
+      "default": ["NVDA", "AAPL"]
+    },
+    "includeXbrlFinancials": {
+      "title": "Include XBRL Standardized Financials",
+      "type": "boolean",
+      "description": "Extract annual & quarterly US-GAAP Revenue, Net Income, Operating Cash Flow, CapEx, Free Cash Flow, Cash, Debt, and YoY growth.",
+      "default": true
+    },
+    "includeInsiderForm4": {
+      "title": "Parse Recent Form 4 Insider XML Filings",
+      "type": "boolean",
+      "description": "Fetch and parse recent Form 4 XML ownership filings to separate true open-market purchases (Code P) and sales (Code S) from option exercises/grants.",
+      "default": true
+    },
+    "maxForm4FilingsPerCompany": {
+      "title": "Max Form 4 XMLs to Parse per Company",
+      "type": "integer",
+      "description": "Number of most recent Form 4 XML filings to inspect per company (1-25).",
+      "minimum": 1,
+      "maximum": 25,
+      "default": 5
+    },
+    "maxRecentFilings": {
+      "title": "Max Recent 10-K / 10-Q / 8-K Links per Company",
+      "type": "integer",
+      "description": "Number of recent core SEC filings (10-K, 10-Q, 8-K, 20-F) to include with direct Archives URLs.",
+      "minimum": 1,
+      "maximum": 30,
+      "default": 6
+    },
+    "secUserAgent": {
+      "title": "Custom SEC User-Agent (optional)",
+      "type": "string",
+      "description": "Optional SEC-compliant User-Agent header ('AppName ContactEmail'). Uses a compliant default if omitted.",
+      "default": "",
+      "editor": "textfield"
+    }
+  },
+  "required": ["tickers"]
+}

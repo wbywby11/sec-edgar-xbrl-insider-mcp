@@ -1,0 +1,17 @@
+{
+  "name": "sec-edgar-xbrl-insider-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SEC EDGAR XBRL Financials, 10-K/10-Q Filings & Form 4 Insider Trading Intelligence Actor (MCP-Ready)",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "node src/main.mjs",
+    "smoke": "node src/main.mjs --smoke"
+  },
+  "dependencies": {
+    "apify": "^3.3.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

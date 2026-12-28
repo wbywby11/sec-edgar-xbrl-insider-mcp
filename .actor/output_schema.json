@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEC EDGAR XBRL Financials & Form 4 Insider Intelligence Output",
+  "description": "Links to the dataset containing standardized XBRL company fundamentals, recent 10-K/10-Q/8-K filing links, parsed Form 4 open-market insider transactions, and LLM-ready Markdown equity briefs.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "SEC EDGAR XBRL & Insider Dataset",
+      "description": "JSON/CSV/Markdown dataset items emitted by the run",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

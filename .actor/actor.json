@@ -1,0 +1,59 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-edgar-xbrl-insider-mcp",
+  "title": "SEC EDGAR XBRL Financials & Form 4 Insider Trading (MCP-Ready)",
+  "description": "Official SEC EDGAR financial intelligence tool for AI agents, MCP clients, and equity research pipelines. Extracts standardized US-GAAP XBRL fundamentals (Revenue, Net Income, Operating Cash Flow, CapEx, Free Cash Flow, Cash, Debt, YoY growth), recent 10-K/10-Q/8-K filing links, and parsed Form 4 open-market insider buys/sells into clean JSON and LLM-ready Markdown briefs.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "SEC EDGAR XBRL & Form 4 Insider Intelligence Records",
+      "fields": {
+        "type": "object",
+        "properties": {
+          "ticker": { "type": "string", "title": "Ticker" },
+          "cik": { "type": "string", "title": "10-Digit CIK" },
+          "companyName": { "type": "string", "title": "Company Name" },
+          "sicDescription": { "type": ["string", "null"], "title": "Industry (SIC)" },
+          "latestAnnualPeriodEnd": { "type": ["string", "null"], "title": "Latest FY End" },
+          "annualRevenueUsd": { "type": ["number", "null"], "title": "Annual Revenue (USD)" },
+          "annualRevenueYoYPct": { "type": ["number", "null"], "title": "Revenue YoY (%)" },
+          "annualNetIncomeUsd": { "type": ["number", "null"], "title": "Annual Net Income (USD)" },
+          "annualFreeCashFlowUsd": { "type": ["number", "null"], "title": "Annual Free Cash Flow (USD)" },
+          "latestCashUsd": { "type": ["number", "null"], "title": "Latest Cash & ST Inv (USD)" },
+          "latestLongTermDebtUsd": { "type": ["number", "null"], "title": "Latest Long-Term Debt (USD)" },
+          "insiderOpenMarketBuys": { "type": "integer", "title": "Recent Form 4 Open-Market Buys" },
+          "insiderOpenMarketSells": { "type": "integer", "title": "Recent Form 4 Open-Market Sells" },
+          "insiderNetOpenMarketUsd": { "type": "number", "title": "Net Open-Market Insider USD" },
+          "markdownBrief": { "type": "string", "title": "LLM / MCP Markdown Brief" }
+        }
+      },
+      "views": {
+        "overview": {
+          "title": "SEC XBRL + Form 4 Insider Overview",
+          "transformation": {
+            "fields": [
+              "ticker",
+              "companyName",
+              "latestAnnualPeriodEnd",
+              "annualRevenueUsd",
+              "annualRevenueYoYPct",
+              "annualNetIncomeUsd",
+              "annualFreeCashFlowUsd",
+              "insiderOpenMarketBuys",
+              "insiderOpenMarketSells",
+              "insiderNetOpenMarketUsd"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
